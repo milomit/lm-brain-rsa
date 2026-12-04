@@ -73,7 +73,8 @@ def run(data_dir: str, cache_dir: str, models: list[str], subjects: list[int],
         _, groups = br.text_per_tr(subject)
         assert sum(len(g) for g in groups) == len(words), "word count differs per subject"
 
-    results = {"models": {}, "chunks": len(sentences), "words": len(words)}
+    results = {"models": {}, "chunks": len(sentences), "words": len(words),
+               "standardised": standardise}
 
     for model_key in models:
         model, tokenizer = ma.load_model(model_key)

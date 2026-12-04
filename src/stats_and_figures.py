@@ -50,7 +50,8 @@ def circular_shift(rdm: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return rdm[np.ix_(order, order)]
 
 
-def rebuild_rdms(model_key: str, subjects: list[int], cache_dir: str, layer: int):
+def rebuild_rdms(model_key: str, subjects: list[int], cache_dir: str, layer: int,
+                 standardise: bool = True):
     """Rebuild the model RDM and the brain RDMs, including a voxel-matched LATL RDM."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     lines = open(os.path.join(root, "data", "tr_texts.txt")).read().splitlines()
@@ -58,7 +59,8 @@ def rebuild_rdms(model_key: str, subjects: list[int], cache_dir: str, layer: int
     sentences = ra.chunk_sentences(" ".join(lines).split())
     model, tokenizer = ma.load_model(model_key)
     activations = ma.word_activations(model, tokenizer, ma.tokenise_sentences(sentences))
-    activations = (activations - activations.mean(axis=0)) / (activations.std(axis=0) + 1e-8)
+    if standardise:
+        activations = (activations - activations.mean(axis=0)) / (activations.std(axis=0) + 1e-8)
 
     out = {}
     for sid in subjects:
@@ -208,7 +210,8 @@ def main() -> None:
             "cohens_dz": float((latl - visual).mean() / (latl - visual).std(ddof=1)),
         }
 
-        rdms = rebuild_rdms(model, subjects, args.cache_dir, layer)
+        rdms = rebuild_rdms(model, subjects, args.cache_dir, layer,
+                            standardise=results.get("standardised", True))
 
         # Voxel-matched control: LATL cut to the size of the visual region.
         matched = np.array([br.rsa(rdms[s]["model_rdm"], rdms[s]["latl_matched"]) for s in subjects])
