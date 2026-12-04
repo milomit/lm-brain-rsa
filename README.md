@@ -54,6 +54,10 @@ python stats_and_figures.py   # writes results/stats.json and figures/
 ```
 
 Preprocessed scans are cached in `cache/`, so reruns skip nilearn cleaning.
+
+Model activations are standardised per unit within each layer for both models, and GPT-2
+runs keep leading spaces and get a leading end-of-text token, so the position-0 attention
+sink lands on a dummy position rather than on the first word of a passage.
 A full run takes roughly 20 minutes on a laptop CPU.
 
 ## Files
@@ -63,7 +67,7 @@ A full run takes roughly 20 minutes on a laptop CPU.
 | `src/brain_rsa.py` | Subject loading, preprocessing, ROIs, RDMs, RSA, permutation nulls |
 | `src/model_activations.py` | Per-layer, per-word activations for BERT and GPT-2 |
 | `src/run_analysis.py` | Group-level loop over participants and regions |
-| `src/stats_and_figures.py` | Noise ceiling, permutation tests, report figures |
+| `src/stats_and_figures.py` | Noise ceiling, circular-shift nulls, voxel-count control, report figures |
 
 ## References
 

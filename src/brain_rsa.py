@@ -131,26 +131,3 @@ def upper(matrix: np.ndarray) -> np.ndarray:
 def rsa(model_rdm: np.ndarray, brain_rdm: np.ndarray) -> float:
     """Pearson correlation between the two RDM upper triangles."""
     return float(pearsonr(upper(model_rdm), upper(brain_rdm))[0])
-
-
-# --------------------------------------------------------------------------- #
-# Null models
-# --------------------------------------------------------------------------- #
-def shuffled_rdm(matrix: np.ndarray, n: int, rng: np.random.Generator) -> list[np.ndarray]:
-    """Copies of an RDM with the rows and columns reordered by one permutation."""
-    out = []
-    for _ in range(n):
-        order = rng.permutation(matrix.shape[0])
-        out.append(matrix[np.ix_(order, order)])
-    return out
-
-
-def shuffled_rsa(model_rdm: np.ndarray, brain_rdm: np.ndarray,
-                 n_permutations: int, rng: np.random.Generator) -> np.ndarray:
-    """RSA against the brain RDM with TR labels randomly permuted."""
-    n = brain_rdm.shape[0]
-    scores = np.empty(n_permutations)
-    for k in range(n_permutations):
-        order = rng.permutation(n)
-        scores[k] = rsa(model_rdm, brain_rdm[np.ix_(order, order)])
-    return scores

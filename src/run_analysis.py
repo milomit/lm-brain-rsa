@@ -16,7 +16,6 @@ import os
 import re
 
 import numpy as np
-from scipy import stats
 
 import brain_rsa as br
 import model_activations as ma
@@ -78,6 +77,9 @@ def run(data_dir: str, cache_dir: str, models: list[str], subjects: list[int]) -
     for model_key in models:
         model, tokenizer = ma.load_model(model_key)
         activations = ma.word_activations(model, tokenizer, ma.tokenise_sentences(sentences))
+        # Standardise each unit across words, per level: cosine distances are
+        # otherwise dominated by a few high-variance units (Timkey & van Schijndel, 2021).
+        activations = (activations - activations.mean(axis=0)) / (activations.std(axis=0) + 1e-8)
         n_layers = activations.shape[1]
         print(f"{model_key}: {n_layers} representation levels, {activations.shape[0]} words")
 
@@ -106,7 +108,9 @@ def run(data_dir: str, cache_dir: str, models: list[str], subjects: list[int]) -
         }
         del activations
 
-        # Noise ceiling: how well one subject's RDM predicts the rest of the group.
+    # Noise ceiling: how well one subject's RDM predicts the rest of the group.
+    # It depends only on the brain data, so it is computed once for both models.
+    for model_key in results["models"]:
         results["models"][model_key]["ceiling"] = {}
         for roi in ("latl", "visual"):
             ceilings = []
