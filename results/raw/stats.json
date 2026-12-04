@@ -1,0 +1,79 @@
+{
+  "layers": {
+    "bert": 10,
+    "gpt2": 11
+  },
+  "tests": {
+    "bert": {
+      "layer": 10,
+      "latl_mean": 0.01855322800006917,
+      "visual_mean": 0.010333856406132214,
+      "latl_se": 0.0017229237200983435,
+      "visual_se": 0.00117293584279771,
+      "wilcoxon_stat": 36.0,
+      "wilcoxon_p": 0.00390625,
+      "ttest_stat": 6.6126922666647525,
+      "ttest_p": 0.00015036982825346817,
+      "cohens_dz": 2.3379397718292436,
+      "matched_latl_mean": 0.024272474838394863,
+      "matched_latl_se": 0.0018791753037457873,
+      "matched_wilcoxon_p": 0.00390625,
+      "ratio_wilcoxon_p": 0.1953125
+    },
+    "gpt2": {
+      "layer": 11,
+      "latl_mean": 0.016043539428243186,
+      "visual_mean": 0.00748490837648264,
+      "latl_se": 0.0013952401909769604,
+      "visual_se": 0.0007505007406649155,
+      "wilcoxon_stat": 36.0,
+      "wilcoxon_p": 0.00390625,
+      "ttest_stat": 8.453394504484555,
+      "ttest_p": 3.199936797670434e-05,
+      "cohens_dz": 2.988726289083062,
+      "matched_latl_mean": 0.028219078128454873,
+      "matched_latl_se": 0.002408236926132086,
+      "matched_wilcoxon_p": 0.00390625,
+      "ratio_wilcoxon_p": 0.9453125
+    }
+  },
+  "model_comparison": {
+    "bert_layer": 10,
+    "gpt2_layer": 11,
+    "bert_minus_gpt2": 0.0025096885718259836,
+    "wilcoxon_stat": 2.0,
+    "wilcoxon_p": 0.0234375,
+    "ttest_stat": 3.019007873034176,
+    "ttest_p": 0.019413495989906927,
+    "cohens_dz": 1.0673804697390206,
+    "bert_higher_count": 7
+  },
+  "ceiling": {
+    "bert": {
+      "latl": 0.13665708466926052,
+      "visual": 0.06776078636539105
+    },
+    "gpt2": {
+      "latl": 0.13665708466926052,
+      "visual": 0.06776078636539105
+    }
+  },
+  "null_mean": {
+    "bert": {
+      "latl": 0.01166056375875025,
+      "visual": 0.009231868314583306
+    },
+    "gpt2": {
+      "latl": 0.008847905956141416,
+      "visual": 0.006940616089111785
+    }
+  },
+  "permutation": {
+    "bert": {
+      "p": 0.001996007984031936
+    },
+    "gpt2": {
+      "p": 0.001996007984031936
+    }
+  }
+}

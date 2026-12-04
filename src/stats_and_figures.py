@@ -258,8 +258,8 @@ def main() -> None:
                   handle, indent=2)
 
     figure_layer_curves(results, os.path.join(args.figdir, "fig1_layer_curves.png"))
-    figure_contrast(results, layer_by_model, stats_out, os.path.join(args.figdir, "fig3_contrast.png"))
-    figure_nulls(null_stats, results, layer_by_model, os.path.join(args.figdir, "fig2_null.png"))
+    figure_contrast(results, layer_by_model, stats_out, os.path.join(args.figdir, "fig2_contrast.png"))
+    figure_nulls(null_stats, results, layer_by_model, os.path.join(args.figdir, "fig3_null.png"))
     figure_ceiling(results, ceiling_out, os.path.join(args.figdir, "fig4_ceiling.png"))
     print(json.dumps({"layers": layer_by_model, "tests": stats_out}, indent=2))
 

@@ -51,6 +51,11 @@ uv pip install -r requirements.txt
 cd src
 python run_analysis.py        # writes results/rsa_scores.json
 python stats_and_figures.py   # writes results/stats.json and figures/
+
+# sensitivity check: same pipeline without unit standardisation
+python run_analysis.py --no-standardise --outdir ../results/raw
+python stats_and_figures.py --results ../results/raw/rsa_scores.json \
+    --out ../results/raw/stats.json --figdir ../results/raw
 ```
 
 Preprocessed scans are cached in `cache/`, so reruns skip nilearn cleaning.

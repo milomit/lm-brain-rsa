@@ -58,7 +58,8 @@ def load_or_make(subject_id: int, data_dir: str, cache_dir: str) -> dict:
     return subject
 
 
-def run(data_dir: str, cache_dir: str, models: list[str], subjects: list[int]) -> dict:
+def run(data_dir: str, cache_dir: str, models: list[str], subjects: list[int],
+        standardise: bool = True) -> dict:
     # Word groups per TR come from the supplied text file; the same list applies
     # to every subject because TR boundaries are identical across participants.
     lines = open(os.path.join(data_dir, "tr_texts.txt")).read().splitlines()
@@ -79,7 +80,8 @@ def run(data_dir: str, cache_dir: str, models: list[str], subjects: list[int]) -
         activations = ma.word_activations(model, tokenizer, ma.tokenise_sentences(sentences))
         # Standardise each unit across words, per level: cosine distances are
         # otherwise dominated by a few high-variance units (Timkey & van Schijndel, 2021).
-        activations = (activations - activations.mean(axis=0)) / (activations.std(axis=0) + 1e-8)
+        if standardise:
+            activations = (activations - activations.mean(axis=0)) / (activations.std(axis=0) + 1e-8)
         n_layers = activations.shape[1]
         print(f"{model_key}: {n_layers} representation levels, {activations.shape[0]} words")
 
@@ -132,12 +134,15 @@ def main() -> None:
     parser.add_argument("--outdir", default=os.path.join(root, "results"))
     parser.add_argument("--models", nargs="+", default=["bert", "gpt2"])
     parser.add_argument("--subjects", nargs="+", type=int, default=list(range(1, 9)))
+    parser.add_argument("--no-standardise", action="store_true",
+                        help="skip unit standardisation, for the sensitivity check")
     args = parser.parse_args()
 
     os.makedirs(args.cache_dir, exist_ok=True)
     os.makedirs(args.outdir, exist_ok=True)
 
-    results = run(args.data_dir, args.cache_dir, args.models, args.subjects)
+    results = run(args.data_dir, args.cache_dir, args.models, args.subjects,
+                  standardise=not args.no_standardise)
     with open(os.path.join(args.outdir, "rsa_scores.json"), "w") as handle:
         json.dump(results, handle, indent=2)
     print("wrote", os.path.join(args.outdir, "rsa_scores.json"))
