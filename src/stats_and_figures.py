@@ -213,6 +213,7 @@ def main() -> None:
         # Voxel-matched control: LATL cut to the size of the visual region.
         matched = np.array([br.rsa(rdms[s]["model_rdm"], rdms[s]["latl_matched"]) for s in subjects])
         stats_out[model]["matched_latl_mean"] = float(matched.mean())
+        stats_out[model]["matched_latl_se"] = float(matched.std(ddof=1) / np.sqrt(len(matched)))
         stats_out[model]["matched_wilcoxon_p"] = float(
             stats.wilcoxon(matched, visual, alternative="greater").pvalue)
 

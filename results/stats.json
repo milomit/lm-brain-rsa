@@ -16,6 +16,7 @@
       "ttest_p": 0.00014171541539296899,
       "cohens_dz": 2.360598143773174,
       "matched_latl_mean": 0.024272474838394863,
+      "matched_latl_se": 0.0018791753037457873,
       "matched_wilcoxon_p": 0.00390625,
       "ratio_wilcoxon_p": 0.109375
     },
@@ -31,6 +32,7 @@
       "ttest_p": 9.742934149172528e-05,
       "cohens_dz": 2.5077530630636584,
       "matched_latl_mean": 0.02890604604954848,
+      "matched_latl_se": 0.0024195509830505797,
       "matched_wilcoxon_p": 0.00390625,
       "ratio_wilcoxon_p": 1.0
     }

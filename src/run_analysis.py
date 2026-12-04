@@ -109,16 +109,17 @@ def run(data_dir: str, cache_dir: str, models: list[str], subjects: list[int]) -
         del activations
 
     # Noise ceiling: how well one subject's RDM predicts the rest of the group.
-    # It depends only on the brain data, so it is computed once for both models.
+    # It depends only on the brain data, so it is computed once and copied to every model.
+    ceilings = {}
+    for roi in ("latl", "visual"):
+        per_subject = []
+        for sid in subjects:
+            others = [brain_rdms[roi][o] for o in subjects if o != sid]
+            per_subject.append(br.rsa(np.mean(others, axis=0), brain_rdms[roi][sid]))
+        ceilings[roi] = {"mean": float(np.mean(per_subject)),
+                         "per_subject": [float(c) for c in per_subject]}
     for model_key in results["models"]:
-        results["models"][model_key]["ceiling"] = {}
-        for roi in ("latl", "visual"):
-            ceilings = []
-            for sid in subjects:
-                others = [brain_rdms[roi][o] for o in subjects if o != sid]
-                ceilings.append(br.rsa(np.mean(others, axis=0), brain_rdms[roi][sid]))
-            results["models"][model_key]["ceiling"][roi] = {
-                "mean": float(np.mean(ceilings)), "per_subject": [float(c) for c in ceilings]}
+        results["models"][model_key]["ceiling"] = ceilings
 
     return results
 

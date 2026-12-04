@@ -92,8 +92,6 @@ def tokenise_sentences(sentences: list[list[str]]) -> list[list[str]]:
     return [[w.strip() for w in sentence if w.strip()] for sentence in sentences]
 
 
-
-
 def average_per_tr(activations: np.ndarray, words_per_tr: list[int]) -> np.ndarray:
     """Average word activations within each TR, giving a (TRs, layers, dims) array."""
     tr_vectors, start = [], 0

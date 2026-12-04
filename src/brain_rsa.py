@@ -17,7 +17,7 @@ from scipy.spatial.distance import pdist, squareform
 from scipy.stats import pearsonr
 
 # Regions of interest, defined on the AAL single-subject atlas.
-# Left anterior temporal lobe: the language ROI used in the tutorial.
+# Left temporal and parahippocampal parcels, as defined in the course tutorial.
 LATL_ROI = [
     "Temporal_Sup_L", "Temporal_Pole_Sup_L", "Temporal_Mid_L",
     "Temporal_Pole_Mid_L", "Temporal_Inf_L", "Fusiform_L", "ParaHippocampal_L",
